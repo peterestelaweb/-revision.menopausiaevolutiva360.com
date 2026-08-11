@@ -67,14 +67,28 @@ jobs:
             **/*.command
             **/assets/hero-menopausia-conceptual.webp
 
-      - name: Verify public deploy
+      - name: Verify hosting document root
         run: |
           curl --fail --silent --show-error --location \
-            --retry 3 --retry-all-errors --retry-delay 10 \
-            https://menopausiaevolutiva360.com/deploy-marker.txt \
+            --resolve menopausiaevolutiva360.com:80:50.31.176.137 \
+            http://menopausiaevolutiva360.com/deploy-marker.txt \
             | tee /tmp/deploy-marker.txt
           grep -F '${{ github.sha }}' /tmp/deploy-marker.txt
           curl --fail --silent --show-error --location --compressed \
-            --retry 3 --retry-all-errors --retry-delay 10 \
+            --resolve menopausiaevolutiva360.com:80:50.31.176.137 \
+            http://menopausiaevolutiva360.com/ \
+            | grep -F 'me360-mayka-v1'
+
+      - name: Check public DNS and HTTPS
+        run: |
+          if ! getent ahostsv4 menopausiaevolutiva360.com > /tmp/public-dns.txt; then
+            echo '::warning::La subida FTPS y la raíz web están verificadas, pero el dominio todavía no tiene DNS público.'
+            exit 0
+          fi
+          curl --fail --silent --show-error --location \
+            https://menopausiaevolutiva360.com/deploy-marker.txt \
+            | tee /tmp/public-deploy-marker.txt
+          grep -F '${{ github.sha }}' /tmp/public-deploy-marker.txt
+          curl --fail --silent --show-error --location --compressed \
             https://menopausiaevolutiva360.com/ \
             | grep -F 'me360-mayka-v1'
