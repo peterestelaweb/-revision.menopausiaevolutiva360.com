@@ -1,0 +1,297 @@
+<!--
+THESIS: Una conversación adulta y clara sobre la menopausia, presentada con la estructura editorial familiar que la usuaria eligió deliberadamente.
+OWN-WORLD: Blush mate, clarete profundo y rosa mineral; fotografía cotidiana, superficies rectangulares, reglas finas y tipografía sans serena.
+STORY: La visitante se reconoce, comprende que cada experiencia es distinta, explora cuatro facetas conectadas y conoce los límites responsables del acompañamiento.
+FIRST VIEWPORT: Navegación clarete; fotografía real de Mayka al 60 % a la izquierda; panel blush con titular, explicación y CTA a la derecha; franja 360 asomando debajo.
+FORM: Category standard, canon elegido por la usuaria; composición B “Escena humana”; staging de retrato protagonista; seed fde1da36.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Menopausia Evolutiva 360: información clara, hábitos posibles y acompañamiento humano para comprender esta etapa."
+    />
+    <meta name="theme-color" content="#7a1741" />
+    <meta name="deployment-id" content="me360-mayka-v1" />
+    <title>Menopausia Evolutiva 360</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header" id="inicio">
+      <a class="brand" href="#inicio" aria-label="Menopausia Evolutiva 360, inicio">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 41V19" />
+          <path d="M24 23C15 23 9 18 9 10c9 0 15 5 15 13Z" />
+          <path d="M24 23c9 0 15-5 15-13-9 0-15 5-15 13Z" />
+          <path d="M24 34c-7 0-12-4-12-10 7 0 12 4 12 10Z" />
+          <path d="M24 34c7 0 12-4 12-10-7 0-12 4-12 10Z" />
+        </svg>
+        <span class="brand-text">
+          <span>Menopausia</span>
+          <span>Evolutiva 360</span>
+        </span>
+        <span class="provisional">Identidad provisional</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span class="sr-only">Abrir navegación</span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <a href="#enfoque">Enfoque</a>
+        <a href="#mirada-360">Una mirada 360</a>
+        <a href="#acompanamiento">Acompañamiento</a>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-media">
+          <img
+            src="assets/hero-mayka.webp"
+            alt="Mayka en la entrada de su autocaravana, apoyada sobre un columpio de madera"
+            width="1536"
+            height="2048"
+            fetchpriority="high"
+          />
+          <p class="image-note">Mayka · fotografía real</p>
+        </div>
+
+        <div class="hero-copy">
+          <div class="hero-lockup" aria-label="Menopausia Evolutiva 360, identidad provisional">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24 41V19" />
+              <path d="M24 23C15 23 9 18 9 10c9 0 15 5 15 13Z" />
+              <path d="M24 23c9 0 15-5 15-13-9 0-15 5-15 13Z" />
+              <path d="M24 34c-7 0-12-4-12-10 7 0 12 4 12 10Z" />
+              <path d="M24 34c7 0 12-4 12-10-7 0-12 4-12 10Z" />
+            </svg>
+            <span>Menopausia<br />Evolutiva 360</span>
+            <small>Marca provisional</small>
+          </div>
+          <h1 id="hero-title">Entender tu etapa cambia la forma de vivirla.</h1>
+          <p>
+            Información clara, hábitos posibles y acompañamiento humano para transitar
+            esta etapa con más criterio y menos soledad.
+          </p>
+          <a class="button button-primary" href="#enfoque">
+            Descubrir el enfoque
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="pillar-strip" aria-labelledby="pillars-title">
+        <h2 id="pillars-title">Una mirada 360</h2>
+        <a href="#facet-comprender">
+          <span class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M5 7h8c3 0 5 2 5 5v14c0-3-2-5-5-5H5V7Z"/><path d="M27 7h-8c-3 0-5 2-5 5"/></svg>
+          </span>
+          <span class="pillar-label"><span>Comprender</span><span class="pillar-rule" aria-hidden="true"></span></span>
+        </a>
+        <a href="#facet-observar">
+          <span class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M3 16s5-8 13-8 13 8 13 8-5 8-13 8S3 16 3 16Z"/><circle cx="16" cy="16" r="3"/></svg>
+          </span>
+          <span class="pillar-label"><span>Observar</span><span class="pillar-rule" aria-hidden="true"></span></span>
+        </a>
+        <a href="#facet-cuidarte">
+          <span class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M16 27V15"/><path d="M16 16c-6 0-9-4-9-9 6 0 9 4 9 9Z"/><path d="M16 19c6 0 9-4 9-9-6 0-9 4-9 9Z"/></svg>
+          </span>
+          <span class="pillar-label"><span>Cuidarte</span><span class="pillar-rule" aria-hidden="true"></span></span>
+        </a>
+        <a href="#facet-acompanada">
+          <span class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><circle cx="11" cy="11" r="4"/><circle cx="22" cy="12" r="3"/><path d="M3 27c0-6 3-10 8-10s8 4 8 10"/><path d="M18 19c1-2 3-3 5-3 4 0 6 4 6 9"/></svg>
+          </span>
+          <span class="pillar-label"><span>Acompañada</span><span class="pillar-rule" aria-hidden="true"></span></span>
+        </a>
+      </section>
+
+      <section class="recognition" id="enfoque" aria-labelledby="recognition-title">
+        <div class="section-heading">
+          <h2 id="recognition-title">No tienes que encajar en una lista para que lo que vives importe.</h2>
+        </div>
+        <div class="recognition-copy">
+          <p class="large-copy">
+            La menopausia es una etapa natural, pero no existe una única forma de
+            atravesarla. Algunas mujeres apenas notan cambios; para otras, pueden afectar
+            al descanso, el ánimo o la vida diaria.
+          </p>
+          <p>
+            Menopausia Evolutiva 360 nace como una propuesta de educación y
+            acompañamiento: poner contexto, observar sin juzgar y encontrar pasos que
+            puedan convivir con una vida real.
+          </p>
+          <p class="source-note">
+            El contenido de esta maqueta sigue el enfoque informativo de la
+            <a href="https://hablemosdelamenopausia.es/" target="_blank" rel="noreferrer">campaña del Ministerio de Sanidad</a>
+            y la
+            <a href="https://www.who.int/news-room/fact-sheets/detail/menopause" target="_blank" rel="noreferrer">ficha sobre menopausia de la OMS</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="facets" id="mirada-360" aria-labelledby="facets-title">
+        <div class="facets-intro">
+          <h2 id="facets-title">Mirar el conjunto cambia la conversación.</h2>
+          <p>
+            Cuatro facetas conectadas para ordenar lo que estás viviendo sin convertirlo
+            en un test ni en un diagnóstico.
+          </p>
+        </div>
+
+        <div class="facet-explorer">
+          <div class="facet-tabs" role="tablist" aria-label="Facetas del enfoque 360">
+            <button
+              class="facet-tab is-active"
+              id="facet-comprender"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="facet-panel"
+              data-facet="comprender"
+            >
+              <span>Comprender</span>
+              <span aria-hidden="true">01</span>
+            </button>
+            <button
+              class="facet-tab"
+              id="facet-observar"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="facet-panel"
+              data-facet="observar"
+              tabindex="-1"
+            >
+              <span>Observar</span>
+              <span aria-hidden="true">02</span>
+            </button>
+            <button
+              class="facet-tab"
+              id="facet-cuidarte"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="facet-panel"
+              data-facet="cuidarte"
+              tabindex="-1"
+            >
+              <span>Cuidarte</span>
+              <span aria-hidden="true">03</span>
+            </button>
+            <button
+              class="facet-tab"
+              id="facet-acompanada"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="facet-panel"
+              data-facet="acompanada"
+              tabindex="-1"
+            >
+              <span>Acompañada</span>
+              <span aria-hidden="true">04</span>
+            </button>
+          </div>
+
+          <article
+            class="facet-panel"
+            id="facet-panel"
+            role="tabpanel"
+            aria-labelledby="facet-comprender"
+            tabindex="0"
+          >
+            <p class="facet-counter" aria-hidden="true">01 / 04</p>
+            <h3>Lo que notas merece contexto.</h3>
+            <p>
+              Diferenciar información fiable, experiencia personal y señales que conviene
+              consultar ayuda a tomar decisiones con más calma.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="boundaries" id="acompanamiento" aria-labelledby="boundaries-title">
+        <div>
+          <h2 id="boundaries-title">Acompañar también es poner límites claros.</h2>
+        </div>
+        <div class="boundary-list">
+          <div>
+            <h3>Lo que sí</h3>
+            <p>Educación clara, reflexión personal, hábitos realistas y conversación sin juicios.</p>
+          </div>
+          <div>
+            <h3>Lo que no</h3>
+            <p>Diagnosticar, tratar, prometer resultados o sustituir una consulta sanitaria.</p>
+          </div>
+          <p class="medical-note">
+            Si tienes un sangrado que te preocupa, síntomas que alteran tu calidad de vida o
+            dudas sobre tratamientos, consulta con tu médico/a de familia, matrona u otro
+            profesional sanitario cualificado.
+          </p>
+        </div>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Preguntas que esta primera página sí puede responder.</h2>
+        <div class="faq-list">
+          <details>
+            <summary>¿Es un servicio sanitario?</summary>
+            <p>
+              No en esta versión de prueba. La propuesta se presenta como educación y
+              acompañamiento. El alcance profesional deberá confirmarse antes de publicar.
+            </p>
+          </details>
+          <details>
+            <summary>¿Ya puedo apuntarme?</summary>
+            <p>
+              Todavía no. El dominio está reservado, pero no hemos activado formularios,
+              pagos, WhatsApp ni una lista de espera.
+            </p>
+          </details>
+          <details>
+            <summary>¿La fotografía es real?</summary>
+            <p>
+              Sí. La fotografía muestra a Mayka en un momento cotidiano y sustituye la
+              imagen conceptual utilizada en la primera maqueta.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div>
+          <h2 id="closing-title">Empezar por entender ya es cambiar la forma de vivir esta etapa.</h2>
+          <p>
+            Esta es una maqueta inicial de menopausiaevolutiva360.com. El siguiente paso será
+            definir quién acompaña, qué incluye la propuesta y cómo se podrá participar.
+          </p>
+        </div>
+        <a class="button button-light" href="#mirada-360">Volver a la mirada 360 <span aria-hidden="true">↑</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Menopausia Evolutiva 360 · Prototipo local · 2026</p>
+      <p>Contenido educativo. No sustituye el consejo de un profesional sanitario.</p>
+    </footer>
+  </body>
+</html>
