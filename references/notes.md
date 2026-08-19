@@ -1,4 +1,10 @@
-# Dirección v2 propuesta
+# Referencias visuales · Menopausia Evolutiva 360 v2
+
+- `layout.png`: composición editorial original creada para esta v2. Conserva una columna de lectura clara y un bloque visual de descanso; sustituir sus textos de maqueta por HTML accesible.
+- `motif.png`: horizonte solar original. Usarlo como detalle gráfico modular detrás del hero o entre secciones, nunca como iconografía clínica.
+- `palette.png`: marfil `#F7F0E7`, granate `#6B1E32`, arcilla `#D77A56`, sol `#F2C35D`, tinta `#31211D` y piedra `#B6A398`. Evitar rosa, violeta, neón y gradientes de suplemento.
+- **Fuente:** referencias creadas internamente; no se ha copiado una composición ni un activo de terceros.
+- **Aprobación:** Mayka confirmó la continuación de esta dirección el 19 de agosto de 2026.
 
 ## Intención
 
