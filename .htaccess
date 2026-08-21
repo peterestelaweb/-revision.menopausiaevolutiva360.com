@@ -4,4 +4,4 @@ RewriteEngine On
 # hosting sitúa HTTPS detrás de un proxy que informa X-Forwarded-Proto.
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
-RewriteRule ^ https://menopausiaevolutiva360.com%{REQUEST_URI} [R=301,L]
+RewriteRule ^ https://revision.menopausiaevolutiva360.com%{REQUEST_URI} [R=301,L]

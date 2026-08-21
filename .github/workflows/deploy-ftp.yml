@@ -1,4 +1,4 @@
-name: Deploy by FTP
+name: Deploy review by FTP
 
 on:
   push:
@@ -7,14 +7,13 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: production-ftp
+  group: revision-ftp
   cancel-in-progress: true
 
 jobs:
   deploy:
-    name: Upload site
+    name: Upload review site
     runs-on: ubuntu-latest
-    environment: production
 
     steps:
       - name: Checkout
@@ -48,7 +47,7 @@ jobs:
           missing=0
           for secret_name in FTP_SERVER FTP_USERNAME FTP_PASSWORD FTP_PORT FTP_SERVER_DIR; do
             if [ -z "${!secret_name}" ]; then
-              echo "::error::Falta el secreto de producción ${secret_name}."
+              echo "::error::Falta el secreto ${secret_name}."
               missing=1
             fi
           done
@@ -56,7 +55,7 @@ jobs:
             exit 1
           fi
           if [ "$FTP_SERVER_DIR" != "/" ]; then
-            echo '::error::FTP_SERVER_DIR debe ser / para una cuenta FTP cautiva cuya carpeta inicial sea la raíz pública del dominio.'
+            echo '::error::FTP_SERVER_DIR debe ser / para una cuenta FTP cautiva cuya carpeta inicial sea la raíz pública de revisión.'
             exit 1
           fi
 
@@ -88,35 +87,21 @@ jobs:
             **/assets/hero-mockup.png
             **/assets/hero-menopausia-conceptual.webp
 
-      - name: Verify hosting document root
+      - name: Verify review deploy
         run: |
           curl --fail --silent --show-error --location \
-            --resolve menopausiaevolutiva360.com:443:50.31.176.137 \
-            https://menopausiaevolutiva360.com/deploy-marker.txt \
+            https://revision.menopausiaevolutiva360.com/deploy-marker.txt \
             | tee /tmp/deploy-marker.txt
           grep -F '${{ github.sha }}' /tmp/deploy-marker.txt
           curl --fail --silent --show-error --location --compressed \
-            --resolve menopausiaevolutiva360.com:443:50.31.176.137 \
-            https://menopausiaevolutiva360.com/ \
+            https://revision.menopausiaevolutiva360.com/ \
             | grep -F '${{ steps.expected.outputs.deployment_id }}'
+          curl --fail --silent --show-error --location --compressed \
+            https://revision.menopausiaevolutiva360.com/ \
+            | grep -F 'noindex, nofollow'
 
       - name: Verify HTTP redirects to HTTPS
         run: |
           curl --fail --silent --show-error --head \
-            --resolve menopausiaevolutiva360.com:80:50.31.176.137 \
-            http://menopausiaevolutiva360.com/ \
-            | grep -E -i '^location: https://menopausiaevolutiva360\.com/?\r?$'
-
-      - name: Check public DNS and HTTPS
-        run: |
-          if ! getent ahostsv4 menopausiaevolutiva360.com > /tmp/public-dns.txt; then
-            echo '::warning::La subida FTPS y la raíz web están verificadas, pero el dominio todavía no tiene DNS público.'
-            exit 0
-          fi
-          curl --fail --silent --show-error --location \
-            https://menopausiaevolutiva360.com/deploy-marker.txt \
-            | tee /tmp/public-deploy-marker.txt
-          grep -F '${{ github.sha }}' /tmp/public-deploy-marker.txt
-          curl --fail --silent --show-error --location --compressed \
-            https://menopausiaevolutiva360.com/ \
-            | grep -F '${{ steps.expected.outputs.deployment_id }}'
+            http://revision.menopausiaevolutiva360.com/ \
+            | grep -E -i '^location: https://revision\.menopausiaevolutiva360\.com/?\r?$'
