@@ -104,4 +104,5 @@ jobs:
         run: |
           curl --fail --silent --show-error --head \
             http://revision.menopausiaevolutiva360.com/ \
-            | grep -E -i '^location: https://revision\.menopausiaevolutiva360\.com/?\r?$'
+            | tr -d '\r' \
+            | grep -E -i '^location: https://revision\.menopausiaevolutiva360\.com/?$'
