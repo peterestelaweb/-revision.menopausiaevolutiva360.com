@@ -36,6 +36,16 @@ jobs:
           fi
           printf 'deployment_id=%s\n' "$deployment_id" >> "$GITHUB_OUTPUT"
 
+      - name: Version browser assets
+        run: |
+          asset_version="${GITHUB_SHA:0:12}"
+          for html_file in ./*.html; do
+            [ -f "$html_file" ] || continue
+            sed -i "s/__DEPLOY_VERSION__/${asset_version}/g" "$html_file"
+          done
+          grep -F "styles.css?v=${asset_version}" index.html
+          grep -F "app.js?v=${asset_version}" index.html
+
       - name: Validate captive FTPS configuration
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
@@ -90,6 +100,7 @@ jobs:
       - name: Verify review deploy
         run: |
           site='https://revision.menopausiaevolutiva360.com'
+          expected_asset="styles.css?v=${GITHUB_SHA:0:12}"
           marker_file="$(mktemp)"
           home_file="$(mktemp)"
           curl --fail --silent --show-error --location --compressed \
@@ -103,6 +114,7 @@ jobs:
 
           if grep -Fq '${{ github.sha }}' "$marker_file" \
             && grep -Fq '${{ steps.expected.outputs.deployment_id }}' "$home_file" \
+            && grep -Fq "$expected_asset" "$home_file" \
             && grep -Fq 'noindex, nofollow' "$home_file"; then
             exit 0
           fi
@@ -116,7 +128,7 @@ jobs:
             exit 0
           fi
 
-          echo '::error::La URL pública no contiene el marcador, el identificador de revisión o la directiva noindex esperados.'
+          echo '::error::La URL pública no contiene el marcador, el identificador de revisión, la versión de recursos o la directiva noindex esperados.'
           exit 1
 
       - name: Verify HTTP redirects to HTTPS
